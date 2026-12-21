@@ -1,1 +1,11 @@
-"""License-plate OCR and text normalization package (not yet implemented)."""
+"""License plate detection and recognition package."""
+
+from src.recognition.license_plate_detector import (
+    LicensePlateDetection,
+    LicensePlateDetector,
+)
+
+__all__ = [
+    "LicensePlateDetection",
+    "LicensePlateDetector",
+]

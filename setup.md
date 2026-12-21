@@ -57,8 +57,23 @@ Runtime settings are managed in `src/config.py` and can be overridden via enviro
 | `TVS_RESULTS_CSV_PATH` | `outputs/results.csv` | Exact destination path for `results.csv` |
 | `TVS_DEVICE` | `auto` | Device preference: `auto`, `cpu`, or `cuda` |
 | `TVS_LOG_LEVEL` | `INFO` | Log verbosity (`DEBUG`, `INFO`, `WARNING`, `ERROR`, `CRITICAL`) |
+| `TVS_PLATE_MODEL_PATH` | *(unset)* | Optional local path to license-plate detection YOLO weights |
 
 Relative paths are resolved against the repository root so no machine-specific paths need to be hardcoded.
+
+## License Plate Detection Model
+
+Running `src/recognition/license_plate_detector.py` against real footage requires a **separate local license-plate detection weights file** (YOLO-compatible). General COCO vehicle models such as `yolov8n.pt` cannot detect license plates.
+
+- Model weights are **not** bundled with this repository and are **not** downloaded automatically.
+- Configure the weights location using `TVS_PLATE_MODEL_PATH` in your environment or local `.env` file (relative paths resolve against the repository root; absolute paths are preserved):
+
+```text
+TVS_PLATE_MODEL_PATH=models/your_plate_detector.pt
+```
+
+- Leaving `TVS_PLATE_MODEL_PATH` unset does not affect importing the project or running unit tests.
+- A compatible, appropriately licensed pretrained license-plate detection model must still be selected and validated before end-to-end plate detection or recognition can be claimed.
 
 ## Output Location
 

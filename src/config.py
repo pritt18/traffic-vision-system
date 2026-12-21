@@ -40,6 +40,16 @@ def _resolve_path(raw_value: Optional[str], default: Path) -> Path:
     return (PROJECT_ROOT / candidate).resolve()
 
 
+def _resolve_optional_path(raw_value: Optional[str]) -> Optional[Path]:
+    """Resolve an optional path from an environment variable, or return None."""
+    if raw_value is None or not raw_value.strip():
+        return None
+    candidate = Path(raw_value.strip()).expanduser()
+    if candidate.is_absolute():
+        return candidate
+    return (PROJECT_ROOT / candidate).resolve()
+
+
 @dataclass(frozen=True)
 class AppConfig:
     """Immutable runtime configuration for the pipeline."""
@@ -50,6 +60,7 @@ class AppConfig:
     results_csv_path: Path
     device: str = "auto"
     log_level: str = "INFO"
+    plate_model_path: Optional[Path] = None
     vehicle_classes: tuple[str, ...] = VALID_VEHICLE_CLASSES
     results_columns: tuple[str, ...] = RESULTS_CSV_COLUMNS
 
@@ -96,6 +107,7 @@ def load_config(env_file: Optional[Path] = None) -> AppConfig:
     )
     device = (os.getenv("TVS_DEVICE") or "auto").strip().lower()
     log_level = (os.getenv("TVS_LOG_LEVEL") or "INFO").strip().upper()
+    plate_model_path = _resolve_optional_path(os.getenv("TVS_PLATE_MODEL_PATH"))
 
     return AppConfig(
         project_root=PROJECT_ROOT,
@@ -104,4 +116,5 @@ def load_config(env_file: Optional[Path] = None) -> AppConfig:
         results_csv_path=results_csv_path,
         device=device,
         log_level=log_level,
+        plate_model_path=plate_model_path,
     )
