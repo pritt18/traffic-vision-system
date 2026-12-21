@@ -1,15 +1,17 @@
 # Core dependencies (added incrementally as modules are implemented)
-# Future plate recognition and OCR packages will be added later.
+# Evaluation dependencies may be added later as needed.
 
 python-dotenv>=1.0.0,<2.0.0
 pytest>=8.0.0,<9.0.0
 numpy>=1.26.4,<2.0.0
-# Use opencv-python (not headless) because ultralytics depends on opencv-python,
-# and installing both packages causes conflicting cv2 distributions.
-opencv-python>=4.9.0,<4.12.0
+# Both OpenCV wheels are required transitively by metadata:
+#   - ultralytics requires opencv-python!=4.13.0.90,>=4.7.0
+#   - easyocr==1.7.2 requires opencv-python-headless
+# Pin both to the exact same version so the shared `cv2` namespace stays aligned.
+opencv-python==4.11.0.86
+opencv-python-headless==4.11.0.86
 ultralytics>=8.3.0,<9.0.0
 # Tested version retaining sv.ByteTrack (removed in supervision 0.31.0).
 supervision==0.30.9
-
-# Planned for later modules (not installed yet):
-# - OCR / evaluation dependencies will be added as needed
+# Offline OCR library for number-plate text recognition.
+easyocr==1.7.2

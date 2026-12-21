@@ -75,6 +75,16 @@ TVS_PLATE_MODEL_PATH=models/your_plate_detector.pt
 - Leaving `TVS_PLATE_MODEL_PATH` unset does not affect importing the project or running unit tests.
 - A compatible, appropriately licensed pretrained license-plate detection model must still be selected and validated before end-to-end plate detection or recognition can be claimed.
 
+## Number Plate OCR (EasyOCR)
+
+Plate **detection** (`src/recognition/license_plate_detector.py`) only locates plate bounding boxes within a frame. Plate **text recognition** (`src/recognition/plate_ocr.py`) runs separately on cropped plate images using **EasyOCR** (`easyocr==1.7.2`, installed via `requirements.txt`).
+
+- **Configuration:** `PlateOCR` defaults to English (`languages=("en",)`), CPU (`gpu=False`, set `gpu=True` on CUDA-enabled environments such as Google Colab T4), and `confidence_threshold=0.25`.
+- **First-run model downloads:** EasyOCR's detection and recognition weights are **not** bundled in this repository. The first time `easyocr.Reader(...)` runs on a machine without cached weights, EasyOCR automatically downloads the required language model files into the user cache directory (typically `~/.EasyOCR/model/`).
+- **Offline usage limitation:** Strictly offline environments cannot initialize `PlateOCR` until the required EasyOCR model files have been pre-downloaded and cached locally. Unit tests avoid downloads completely via injected mock readers.
+- **OpenCV packaging trade-off:** Installed wheel metadata shows `ultralytics` unconditionally requires `opencv-python` while `easyocr==1.7.2` unconditionally requires `opencv-python-headless`. To keep a standard single-command `pip install -r requirements.txt` reproducible on Windows and Google Colab (without `--no-deps` or uninstalling required metadata), `requirements.txt` pins both wheels to the exact same build (`4.11.0.86`). Both share the `cv2` namespace, so this alignment prevents version drift rather than eliminating the upstream dual-package overlap.
+- **Accuracy status:** OCR accuracy on real traffic plate crops has **not** yet been evaluated.
+
 ## Output Location
 
 Once the pipeline is implemented, `results.csv` will be written to:
