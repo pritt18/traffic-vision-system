@@ -1,12 +1,11 @@
-# Minimal bootstrap dependencies (Project Initialization Stage)
-# Heavy ML, CV, tracking, and OCR packages will be added incrementally as their
-# corresponding modules are implemented.
+# Core dependencies (added incrementally as modules are implemented)
+# Heavy ML, tracking, and OCR packages will be added in later modules.
 
 python-dotenv>=1.0.0,<2.0.0
 pytest>=8.0.0,<9.0.0
+opencv-python-headless>=4.9.0,<5.0.0
 
 # Planned for later modules (not installed yet):
-# - video / image I/O: opencv-python-headless
 # - detection & tracking: torch, ultralytics, supervision (or equivalent)
 # - OCR: easyocr / paddleocr (to be selected during recognition design)
-# - evaluation & reporting: pandas, numpy
+# - evaluation & reporting: pandas
