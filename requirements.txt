@@ -1,5 +1,5 @@
 # Core dependencies (added incrementally as modules are implemented)
-# Future tracking, plate recognition, and OCR packages will be added later.
+# Future plate recognition and OCR packages will be added later.
 
 python-dotenv>=1.0.0,<2.0.0
 pytest>=8.0.0,<9.0.0
@@ -8,6 +8,8 @@ numpy>=1.26.4,<2.0.0
 # and installing both packages causes conflicting cv2 distributions.
 opencv-python>=4.9.0,<4.12.0
 ultralytics>=8.3.0,<9.0.0
+# Tested version retaining sv.ByteTrack (removed in supervision 0.31.0).
+supervision==0.30.9
 
 # Planned for later modules (not installed yet):
-# - tracking / OCR / evaluation dependencies will be added as needed
+# - OCR / evaluation dependencies will be added as needed
