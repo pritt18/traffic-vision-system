@@ -2,7 +2,7 @@
 
 This guide covers environment setup for **Windows (local development)** and **Google Colab (free T4 GPU, no Google Drive mounted, no API keys)**.
 
-> **Current Status:** Only project initialization has been completed. No ML packages, pretrained weights, datasets, or runnable pipeline CLI exist yet. Run commands will be added here once the processing pipeline is implemented.
+> **Current Status:** Core modules and the `python -m src` CLI are implemented with offline unit tests. End-to-end execution and accuracy on real traffic video have **not** yet been evaluated.
 
 ## Requirements
 
@@ -95,16 +95,32 @@ outputs/results.csv
 
 (Or to the path specified by `TVS_RESULTS_CSV_PATH`.)
 
-## Verifying the Initial Setup
+## Verifying the Setup
 
 ```bash
 # Verify configuration loads cleanly
 python -c "from src.config import load_config; cfg = load_config(); print(cfg)"
 
-# Verify pytest is available (0 tests exist yet at initialization stage)
-pytest
+# Inspect CLI options
+python -m src --help
+
+# Run the offline unit test suite
+pytest -q
 ```
 
 ## Running the Pipeline
 
-*Not yet available.* Video ingestion, vehicle detection, tracking, OCR, and CLI execution will be documented here after those modules are implemented.
+```bash
+# Process a video and write to the default output (outputs/results.csv)
+python -m src --video data/input.mp4
+
+# Write results to a custom CSV path
+python -m src --video data/input.mp4 --output outputs/custom_results.csv
+
+# Set frame sampling interval in seconds (positive finite float, default: 1.0)
+python -m src --video data/input.mp4 --sample-interval 1.0
+```
+
+- **Default output path:** `outputs/results.csv` (or the value of `TVS_RESULTS_CSV_PATH`).
+- **Plate recognition toggle:** When `TVS_PLATE_MODEL_PATH` is unset, license-plate detection and OCR are **disabled** and `plate_text` values remain empty. Set `TVS_PLATE_MODEL_PATH` in your environment or `.env` file to a local license-plate detector weights file to enable them.
+- **Note:** Real-video end-to-end accuracy and runtime performance have not yet been validated.
