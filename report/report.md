@@ -45,6 +45,28 @@ The system separates each stage into an independent, testable module under `src/
 
 Reducing `--sample-interval` from `1.0`s to `0.5`s increased tracked vehicle count from **39** to **57** (+18): `car` 6→13, `motorcycle` 23→31, `bus` 2→4, `truck` 8→9. Without manual ground truth, this difference cannot yet be attributed purely to recovering missed short-lived vehicles versus introducing duplicate track IDs from ID switches.
 
+### Google Colab T4 Validation (December 22, 2026)
+
+A single end-to-end validation run was executed on a fresh Google Colab T4 runtime on December 22, 2026:
+
+| Field | Observed Value |
+| --- | --- |
+| Environment / GPU | Google Colab — NVIDIA Tesla T4 (15 GB) |
+| Runtime versions | Python `3.13.18`, PyTorch `2.14.1+cu130` (`CUDA available: True`) |
+| Core CV/ML versions | NumPy `1.26.4`, OpenCV `4.11.0`, Ultralytics `8.4.253` |
+| Input video | `traffic_sample.mp4` (`32,500,669` bytes, ~31.0 MB) |
+| Execution time / exit code | `21.30` seconds (`0.35` minutes), exit code `0` |
+| Output CSV | `outputs/results.csv` (`vehicle_class,plate_text,first_seen_seconds`) |
+| Unique vehicles tracked | `39` (`motorcycle`: 23, `truck`: 8, `car`: 6, `bus`: 2) |
+| Plate recognition | Disabled (no license-plate detector weights configured) |
+| Automated test suite | `480 passed`, `1` existing ByteTrack deprecation warning |
+
+**Qualifications:**
+- This reflects **one sample-video run**, not a general performance or throughput benchmark.
+- **Plate recognition was disabled** because no license-plate detector weights were configured; no plate detection or OCR success is claimed.
+- **No ground truth was available**, so no precision, recall, F1, or accuracy metrics are reported.
+- Running `pip check` on Colab reported conflicts involving preinstalled Colab packages and the project's `numpy<2.0` (`1.26.4`) constraint; the full Colab environment is **not** claimed to be conflict-free.
+
 ## 5. Where It Fails
 
 - **Sampling sensitivity and tracking ID switches:** Sparse sampling (e.g., 1.0s) can miss fast-moving or briefly visible vehicles, while occlusion, crossings, or detection flicker can split one physical vehicle into multiple `track_id` entries (inflating counts).
@@ -66,7 +88,7 @@ Based on the current repository state, the following items were intentionally ex
 - **Annotated video rendering / visualization overlays** and GUI or web interfaces.
 - **Live camera / RTSP stream ingestion** (file inputs only).
 - **Shared helper modules under `src/utils/`** (package remains an empty placeholder).
-- **Automated Google Colab benchmark run** (instructions are documented in `setup.md`, not yet timed on a fresh T4 runtime).
+- **Multi-video Google Colab benchmarking** (only a single sample-video T4 validation run has been performed; no multi-clip benchmark or accuracy suite was run).
 - **PDF report bundling** (no PDF generator exists in `requirements.txt`; Markdown report is kept directly without adding heavy reporting dependencies).
 
 ## 7. Reproduction
