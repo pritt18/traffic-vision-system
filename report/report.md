@@ -67,6 +67,21 @@ A single end-to-end validation run was executed on a fresh Google Colab T4 runti
 - **No ground truth was available**, so no precision, recall, F1, or accuracy metrics are reported.
 - Running `pip check` on Colab reported conflicts involving preinstalled Colab packages and the project's `numpy<2.0` (`1.26.4`) constraint; the full Colab environment is **not** claimed to be conflict-free.
 
+### Preliminary Partial Ground-Truth Evaluation (December 22, 2026)
+
+`evaluation/evaluate.py` was run against a partial, manually annotated ground-truth file containing **3** vehicles compared to the **39** predictions from the sample run:
+
+| Class | TP | FP | FN | Precision | Recall | F1 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `car` | 1 | 5 | 0 | 0.1667 | 1.0000 | 0.2857 |
+| `motorcycle` | 1 | 22 | 0 | 0.0435 | 1.0000 | 0.0833 |
+| `bus` | 1 | 1 | 0 | 0.5000 | 1.0000 | 0.6667 |
+| `truck` | 0 | 8 | 0 | 0.0000 | 0.0000 | 0.0000 |
+| **Overall (micro)** | **3** | **36** | **0** | **0.0769** | **1.0000** | **0.1429** |
+
+- **Predictions:** `39` | **Ground-truth annotations:** `3` | **Matches:** `3`
+- **Important caveat:** Only **3** vehicles were manually annotated, so the ground truth is **incomplete**. These metrics must **not** be interpreted as representative full-video detection or counting performance: every unmatched prediction (`FP`) may be a valid vehicle that is simply absent from the partial annotation file.
+
 ## 5. Where It Fails
 
 - **Sampling sensitivity and tracking ID switches:** Sparse sampling (e.g., 1.0s) can miss fast-moving or briefly visible vehicles, while occlusion, crossings, or detection flicker can split one physical vehicle into multiple `track_id` entries (inflating counts).
